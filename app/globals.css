@@ -1,0 +1,2273 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #efe6df;
+  --color-cream-deep: #e7dcd3;
+  --color-cream-soft: #f4ede7;
+  --color-logo: #d6c1a3;
+  --color-gold: #d2b799;
+  --color-gold-line: #c9ad8c;
+  --color-brown: #4a3434;
+  --color-brown-soft: #6e5a5a;
+  --color-burgundy: #7c4242;
+
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+  --font-display: var(--font-bodoni), Georgia, serif;
+  --font-caviar: var(--font-caviar), sans-serif;
+  --font-script: var(--font-greatvibes), cursive;
+  --font-allura: var(--font-allura), cursive;
+  --font-pinyon: var(--font-pinyon), cursive;
+
+  --tracking-wide2: 0.22em;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-brown);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-gold);
+  color: var(--color-brown);
+}
+
+/* Editorial type utilities */
+.display {
+  font-family: var(--font-display);
+  font-weight: 460;
+  font-variation-settings: "opsz" 28;
+  letter-spacing: 0;
+  line-height: 1.08;
+}
+
+.display-sm {
+  font-family: var(--font-display);
+  font-weight: 480;
+  font-variation-settings: "opsz" 14;
+  letter-spacing: 0;
+  line-height: 1.2;
+}
+
+.display-caps {
+  font-family: var(--font-display);
+  font-weight: 540;
+  font-variation-settings: "opsz" 12;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.label {
+  font-family: var(--font-caviar);
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+}
+
+/* Body copy scale */
+.copy {
+  font-size: 1.04rem;
+  line-height: 1.8;
+  color: var(--color-brown);
+}
+@media (min-width: 1024px) {
+  .copy { font-size: 1.1rem; }
+}
+.copy-soft {
+  color: var(--color-brown-soft);
+}
+
+/* Large editorial numeral */
+.numeral {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-variation-settings: "opsz" 60;
+  font-size: 4.5rem;
+  line-height: 0.9;
+  color: var(--color-gold);
+  letter-spacing: -0.02em;
+}
+@media (min-width: 1024px) {
+  .numeral { font-size: 5.5rem; }
+}
+
+.script {
+  font-family: var(--font-pinyon);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.measure {
+  max-width: 38rem;
+}
+
+/* ─── Motion system: restrained, smooth, no 3D ─── */
+:root {
+  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-soft: cubic-bezier(0.2, 0.6, 0.2, 1);
+}
+
+/* Fade-up reveal with a touch of blur settling to sharp */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  filter: blur(2px);
+  transition: opacity 0.65s var(--ease-out), transform 0.65s var(--ease-out), filter 0.65s var(--ease-out);
+  will-change: opacity, transform, filter;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+  filter: blur(0);
+}
+
+/* Line-by-line masked text reveal (headlines) */
+.lines .line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.lines .line > span {
+  display: block;
+  transform: translateY(105%);
+  transition: transform 0.75s var(--ease-out);
+}
+.lines.is-visible .line > span {
+  transform: none;
+}
+.lines .line:nth-child(2) > span { transition-delay: 100ms; }
+.lines .line:nth-child(3) > span { transition-delay: 200ms; }
+.lines .line:nth-child(4) > span { transition-delay: 300ms; }
+
+/* Image reveal: slow settle from a soft, slightly larger state */
+.img-reveal img {
+  opacity: 0;
+  transform: scale(1.03);
+  transition: opacity 0.9s var(--ease-out), transform 1.1s var(--ease-out);
+}
+.img-reveal.is-visible img {
+  opacity: 1;
+  transform: scale(1);
+}
+.img-reveal.is-visible .frame:hover img,
+.img-reveal.is-visible.frame:hover img {
+  transform: scale(1.025);
+}
+
+/* Rule that draws itself */
+.rule-draw {
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 0.7s var(--ease-out) 150ms;
+}
+.rule-draw.is-visible,
+.is-visible .rule-draw {
+  transform: scaleX(1);
+}
+
+/* Nav link underline that draws in */
+.navlink {
+  position: relative;
+  padding-bottom: 0.3rem;
+}
+.navlink::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 1px;
+  width: 100%;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.45s var(--ease-out);
+}
+.navlink:hover::after,
+.navlink[aria-current="page"]::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* Choreographed stagger (see components/Stagger.tsx) */
+.stagger [data-s] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s var(--ease-out) var(--d, 0ms), transform 0.6s var(--ease-out) var(--d, 0ms);
+}
+.stagger [data-s="rule"] {
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+.stagger.is-visible [data-s] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Very subtle vertical drift for images while scrolling (set via JS) */
+.drift {
+  transform: translateY(var(--drift, 0px));
+  transition: transform 0.15s linear;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .lines .line > span, .img-reveal img, .rule-draw, .stagger [data-s] {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
+  .drift { transform: none; }
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 0.84rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 1rem 1.9rem;
+  line-height: 1.5;
+  text-align: left;
+  white-space: nowrap;
+  border: 1px solid var(--color-brown);
+  color: var(--color-brown);
+  background: transparent;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+.btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-brown);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.5s var(--ease-out);
+  z-index: -1;
+}
+.btn:hover::before,
+.btn:focus-visible::before {
+  transform: scaleX(1);
+}
+.btn:hover,
+.btn:focus-visible {
+  color: var(--color-cream);
+}
+.btn svg {
+  flex: none;
+  transition: transform 0.45s var(--ease-out);
+}
+/* overflow:hidden drops the flex item's automatic min-width to 0, so a .btn inside a narrow
+   flex/grid cell could shrink and clip its arrow (seen on the final CTA at desktop widths) */
+.btn { flex: none; min-width: max-content; }
+.btn:hover svg {
+  transform: translateX(5px);
+}
+.btn-solid {
+  background: var(--color-brown);
+  color: var(--color-cream);
+}
+.btn-solid::before {
+  background: var(--color-burgundy);
+}
+.btn-solid:hover {
+  border-color: var(--color-burgundy);
+}
+.btn-on-dark {
+  border-color: var(--color-gold);
+  color: var(--color-cream);
+}
+.btn-on-dark::before {
+  background: var(--color-gold);
+}
+.btn-on-dark:hover {
+  color: var(--color-brown);
+}
+
+/* Text links */
+.textlink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 500;
+  font-size: 0.84rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-brown);
+  border-bottom: 1px solid var(--color-gold-line);
+  padding-bottom: 0.35rem;
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+.textlink:hover {
+  color: var(--color-burgundy);
+  border-color: var(--color-burgundy);
+}
+.textlink svg {
+  transition: transform 0.3s ease;
+}
+.textlink:hover svg {
+  transform: translateX(4px);
+}
+
+/* Fine rules */
+.rule {
+  height: 1px;
+  background: var(--color-gold-line);
+  opacity: 0.7;
+}
+
+/* Image frames */
+.frame {
+  overflow: hidden;
+  background: var(--color-cream-deep);
+}
+.frame:not(.absolute) {
+  position: relative;
+}
+.frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 1.2s cubic-bezier(0.2, 0.6, 0.2, 1);
+}
+.frame:hover img {
+  transform: scale(1.02);
+}
+
+/* Newsletter input */
+.field {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--color-gold-line);
+  padding: 0.9rem 0;
+  font-size: 1.05rem;
+  color: var(--color-brown);
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+.field::placeholder {
+  color: var(--color-brown-soft);
+  opacity: 0.8;
+}
+.field-wrap {
+  position: relative;
+}
+.field-wrap::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 1px;
+  width: 100%;
+  background: var(--color-brown);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.6s var(--ease-out);
+}
+.field-wrap:focus-within::after {
+  transform: scaleX(1);
+}
+
+/* FAQ */
+.faq-item {
+  border-top: 1px solid var(--color-gold-line);
+}
+.faq-item:last-child {
+  border-bottom: 1px solid var(--color-gold-line);
+}
+.faq-btn span:first-child {
+  transition: color 0.35s ease, transform 0.5s var(--ease-out);
+}
+.faq-btn:hover span:first-child {
+  color: var(--color-burgundy);
+  transform: translateX(6px);
+}
+.faq-btn {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 2rem;
+  padding: 1.6rem 0;
+  cursor: pointer;
+}
+.faq-icon {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  flex: none;
+  margin-top: 2px;
+}
+.faq-icon::before,
+.faq-icon::after {
+  content: "";
+  position: absolute;
+  background: var(--color-brown);
+  transition: transform 0.35s ease, opacity 0.35s ease;
+}
+.faq-icon::before {
+  left: 0;
+  top: 6.5px;
+  width: 14px;
+  height: 1px;
+}
+.faq-icon::after {
+  left: 6.5px;
+  top: 0;
+  width: 1px;
+  height: 14px;
+}
+.faq-item[data-open="true"] .faq-icon::after {
+  transform: rotate(90deg);
+  opacity: 0;
+}
+.faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.45s cubic-bezier(0.2, 0.6, 0.2, 1);
+}
+.faq-item[data-open="true"] .faq-panel {
+  grid-template-rows: 1fr;
+}
+.faq-panel > div {
+  overflow: hidden;
+}
+
+/* ─── Hero / editorial additions ─── */
+.arch {
+  border-radius: 999px 999px 0 0;
+}
+.btn-circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.4rem;
+  height: 3.4rem;
+  border: 1px solid var(--color-brown);
+  border-radius: 999px;
+  color: var(--color-brown);
+  transition: background-color 0.4s var(--ease-out), color 0.4s var(--ease-out), transform 0.4s var(--ease-out);
+}
+.btn-circle:hover {
+  background: var(--color-brown);
+  color: var(--color-cream);
+  transform: translateX(3px);
+}
+.offer-row {
+  transition: background-color 0.5s var(--ease-out);
+}
+.offer-row:hover {
+  background: var(--color-cream-soft);
+}
+.btn-pill {
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid var(--color-brown);
+  border-radius: 999px;
+  padding: 0.65rem 1.25rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-brown);
+  transition: background-color 0.4s var(--ease-out), color 0.4s var(--ease-out);
+}
+.btn-pill:hover {
+  background: var(--color-brown);
+  color: var(--color-cream);
+}
+
+/* ─── Footer: notched card ─── */
+.notch {
+  position: absolute;
+  background: var(--color-cream-soft);
+  --r: 32px;
+}
+.notch::before,
+.notch::after {
+  content: "";
+  position: absolute;
+  width: var(--r);
+  height: var(--r);
+}
+/* top-left notch: card edge begins 150px in and 130px down */
+.notch-tl {
+  top: -1px;
+  left: -1px;
+  width: 150px;
+  height: 130px;
+  border-bottom-right-radius: var(--r);
+}
+.notch-tl::before {
+  top: 0;
+  left: 100%;
+  background: radial-gradient(circle at 100% 100%, transparent calc(var(--r) - 1px), var(--color-cream-soft) var(--r));
+}
+.notch-tl::after {
+  top: 100%;
+  left: 0;
+  background: radial-gradient(circle at 100% 100%, transparent calc(var(--r) - 1px), var(--color-cream-soft) var(--r));
+}
+/* bottom-right notch: holds the copyright line */
+.notch-br {
+  bottom: -1px;
+  right: -1px;
+  width: 320px;
+  height: 84px;
+  border-top-left-radius: var(--r);
+}
+.notch-br::before {
+  bottom: 0;
+  right: 100%;
+  background: radial-gradient(circle at 0 0, transparent calc(var(--r) - 1px), var(--color-cream-soft) var(--r));
+}
+.notch-br::after {
+  bottom: 100%;
+  right: 0;
+  background: radial-gradient(circle at 0 0, transparent calc(var(--r) - 1px), var(--color-cream-soft) var(--r));
+}
+
+.flink {
+  font-size: 1rem;
+  color: var(--color-brown);
+  transition: color 0.3s ease, transform 0.4s var(--ease-out);
+}
+.flink:hover {
+  color: var(--color-burgundy);
+}
+.social {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 999px;
+  background: var(--color-brown);
+  color: var(--color-cream);
+  transition: background-color 0.4s var(--ease-out), transform 0.4s var(--ease-out);
+}
+.social:hover {
+  background: var(--color-burgundy);
+  transform: translateY(-2px);
+}
+.btn-pill-solid {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  border-radius: 999px;
+  padding: 0.85rem 1.5rem;
+  background: var(--color-brown);
+  color: var(--color-cream);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: background-color 0.4s var(--ease-out), transform 0.4s var(--ease-out);
+}
+.btn-pill-solid:hover {
+  background: var(--color-burgundy);
+  transform: translateY(-1px);
+}
+
+/* Editorial mat: fine champagne frame offset behind the hero portrait */
+.mat {
+  position: relative;
+}
+.mat::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translate(18px, 18px);
+  border: 1px solid var(--color-gold-line);
+  opacity: 0;
+  transition: opacity 0.8s var(--ease-out) 500ms, transform 0.8s var(--ease-out) 500ms;
+  pointer-events: none;
+}
+.mat.is-visible::before {
+  opacity: 0.8;
+  transform: translate(22px, 22px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .mat::before { opacity: 0.8; transform: translate(22px, 22px); transition: none; }
+}
+
+/* Closing CTA: brown card on the cream field, echoing the footer's architecture */
+.cta-card {
+  border-radius: 28px;
+}
+@media (min-width: 768px) {
+  .cta-card { border-radius: 32px; }
+}
+
+/* ─── Revision per client feedback (30 Oct) ─── */
+/* Offer intro panels: #D2B799 as accent — fine top rule + very light tint */
+.offer-panel {
+  position: relative;
+  padding: 2.5rem 2rem 2.75rem;
+  background: color-mix(in srgb, var(--color-gold) 16%, var(--color-cream));
+  border: 1px solid color-mix(in srgb, var(--color-gold) 45%, transparent);
+  transition: background-color 0.5s var(--ease-out), border-color 0.5s var(--ease-out);
+}
+@media (min-width: 1024px) {
+  .offer-panel { padding: 3rem 2.75rem 3.25rem; }
+}
+.offer-panel:hover {
+  background: color-mix(in srgb, var(--color-gold) 24%, var(--color-cream));
+  border-color: var(--color-gold);
+}
+.rule-accent {
+  height: 2px;
+  width: 4rem;
+  background: var(--color-gold);
+}
+
+/* Champagne button (#D2B799) — podcast & newsletter */
+.btn-champagne {
+  background: var(--color-gold);
+  border-color: var(--color-gold);
+  color: var(--color-brown);
+}
+.btn-champagne::before {
+  background: var(--color-brown);
+}
+.btn-champagne:hover {
+  border-color: var(--color-brown);
+  color: var(--color-cream);
+}
+
+/* Newsletter band */
+.newsletter-band {
+  border-radius: 28px;
+  background: color-mix(in srgb, var(--color-gold) 28%, var(--color-cream));
+  border: 1px solid color-mix(in srgb, var(--color-gold) 55%, transparent);
+}
+@media (min-width: 768px) {
+  .newsletter-band { border-radius: 32px; }
+}
+
+/* Buttons may wrap on narrow screens */
+@media (max-width: 420px) {
+  .btn { white-space: normal; }
+}
+
+/* ─── Revision per client feedback (31 Oct) ─── */
+
+/* Hero headline: type sized to its column so the three Miro lines never re-wrap */
+.hero-copy { container-type: inline-size; }
+.hero-h1 .line { white-space: nowrap; }
+@supports (font-size: 1cqw) {
+  .hero-h1 { font-size: clamp(1.3rem, 7.3cqw, 2.85rem); }
+}
+
+/* Bold CTA lead-in ("Ready to meet the standard?") */
+.label-strong {
+  font-family: var(--font-caviar);
+  font-weight: 700;
+  font-size: 0.86rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+@media (min-width: 768px) { .label-strong { font-size: 0.95rem; } }
+
+/* Story headline: from 640px up, sized to its column so the three lines hold */
+.story-copy { container-type: inline-size; }
+@media (min-width: 640px) {
+  .story-h .line { white-space: nowrap; }
+  @supports (font-size: 1cqw) {
+    .story-h { font-size: clamp(1.4rem, 6.2cqw, 2.3rem); }
+  }
+}
+
+/* Masked-line headlines: on small screens let the lines flow as one paragraph
+   instead of forcing desktop line breaks (which produced 5–6 ragged lines) */
+@media (max-width: 639px) {
+  .lines-flow-sm .line,
+  .lines-flow-sm .line > span { display: inline; padding: 0; margin: 0; }
+  .lines-flow-sm .line > span { transform: none; transition: none; }
+  .lines-flow-sm .line::after { content: " "; }
+  .lines-flow-sm { opacity: 0; transition: opacity 0.8s var(--ease-out); }
+  .lines-flow-sm.is-visible { opacity: 1; }
+}
+
+/* Haltung: faint photograph behind the claim */
+.haltung-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.haltung-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 40%;
+  opacity: 0.16;
+  filter: saturate(0.85);
+}
+.haltung-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, var(--color-cream-soft) 0%, transparent 30%, transparent 70%, var(--color-cream-soft) 100%),
+    radial-gradient(ellipse at center, transparent 30%, color-mix(in srgb, var(--color-cream-soft) 70%, transparent) 100%);
+}
+
+/* Newsletter consent checkbox */
+.consent-box {
+  appearance: none;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 3px;
+  border: 1px solid var(--color-gold-line);
+  border-radius: 4px;
+  background: var(--color-cream);
+  display: inline-grid;
+  place-content: center;
+  cursor: pointer;
+  transition: background-color 0.25s var(--ease-out), border-color 0.25s var(--ease-out);
+}
+.consent-box::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  transform: scale(0);
+  transition: transform 0.2s var(--ease-out);
+  background: var(--color-cream);
+  clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+}
+.consent-box:checked { background: var(--color-brown); border-color: var(--color-brown); }
+.consent-box:checked::before { transform: scale(1); }
+.consent-box:focus-visible { outline: 2px solid var(--color-gold-line); outline-offset: 2px; }
+
+/* ═══════════════ Subpage demos for the kickoff (25 Nov): Angebotsseite + Blog ═══════════════
+   New classes only — nothing above this line is changed, the homepage is untouched. */
+
+/* Price / small notes in a fine round gold frame (same language as the licence notes on /typografie) */
+.pill-gold {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--color-gold-line);
+  border-radius: 999px;
+  padding: 0.42rem 1.05rem 0.38rem;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.05rem;
+  letter-spacing: 0.03em;
+  line-height: 1.2;
+  color: var(--color-brown);
+  white-space: nowrap;
+  background: color-mix(in srgb, var(--color-cream-soft) 70%, transparent);
+}
+.pill-note {
+  display: inline-flex;
+  border: 1px solid var(--color-gold-line);
+  border-radius: 999px;
+  padding: 0.28rem 0.8rem;
+  font-family: var(--font-caviar);
+  font-weight: 700;
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-brown);
+  white-space: nowrap;
+}
+
+/* Fine gold tick list */
+.ticks { display: grid; gap: 0.7rem; }
+.ticks > li {
+  position: relative;
+  padding-left: 1.6rem;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: var(--color-brown);
+}
+.ticks > li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.78em;
+  width: 0.85rem;
+  height: 1px;
+  background: var(--color-gold-line);
+}
+.ticks > li.tick-note {
+  padding-left: 1.6rem;
+  font-size: 0.9rem;
+  color: var(--color-brown-soft);
+}
+.ticks > li.tick-note::before { display: none; }
+
+/* Numbered editorial list (patterns / outcomes) */
+.numlist { counter-reset: n; }
+.numlist > li {
+  counter-increment: n;
+  display: grid;
+  grid-template-columns: 3rem 1fr;
+  align-items: baseline;
+  gap: 0.25rem;
+  padding: 1.15rem 0;
+  border-top: 1px solid color-mix(in srgb, var(--color-gold-line) 70%, transparent);
+  font-size: 1.04rem;
+  line-height: 1.65;
+  color: var(--color-brown);
+}
+.numlist > li:last-child { border-bottom: 1px solid color-mix(in srgb, var(--color-gold-line) 70%, transparent); }
+.numlist > li::before {
+  content: counter(n, decimal-leading-zero);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+  color: var(--color-gold-line);
+}
+@media (min-width: 1024px) {
+  .numlist > li { font-size: 1.08rem; }
+}
+
+/* ── Process graphics — live text, drawn in once on scroll (components/Steps.tsx) ── */
+.step-no {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  letter-spacing: 0.06em;
+  color: var(--color-gold-line);
+}
+.step-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.32rem;
+  line-height: 1.2;
+  color: var(--color-brown);
+  margin-top: 0.15rem;
+}
+.step-sub {
+  font-family: var(--font-pinyon);
+  font-size: 1.7rem;
+  line-height: 1.1;
+  color: var(--color-burgundy);
+  margin-top: 0.4rem;
+}
+.step-text {
+  margin-top: 0.75rem;
+  font-size: 0.97rem;
+  line-height: 1.65;
+  color: var(--color-brown-soft);
+}
+
+/* 1 · Stair: stations on a gold line that rises towards "Ascent" */
+.steps {
+  --n: 6;
+  --rise: 34px;
+  --beat: 240ms;
+  position: relative;
+  display: grid;
+}
+.step {
+  position: relative;
+  padding: 0 0 2.1rem 2.5rem;
+}
+.step-line {
+  position: absolute;
+  left: 6px;
+  top: 0.7rem;
+  bottom: -0.7rem;
+  width: 1px;
+  background: var(--color-gold-line);
+  transform-origin: top center;
+}
+.step:last-child .step-line { display: none; }
+.step-riser { display: none; }
+.step-node {
+  position: absolute;
+  left: 0;
+  top: 0.42rem;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 1px solid var(--color-gold-line);
+  background: var(--color-cream);
+}
+.step:last-child .step-node {
+  background: var(--color-gold);
+  border-color: var(--color-gold);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--color-gold) 28%, transparent);
+}
+.step:last-child .step-title { color: var(--color-burgundy); }
+@media (min-width: 1024px) {
+  .steps {
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    align-items: start;
+    padding-top: calc((var(--n) - 1) * var(--rise));
+  }
+  .step {
+    padding: 2rem 1.1rem 0 0;
+    transform: translateY(calc(var(--i) * var(--rise) * -1));
+  }
+  .step-line {
+    left: 6px;
+    right: -6px;
+    top: 6px;
+    bottom: auto;
+    width: auto;
+    height: 1px;
+    transform-origin: left center;
+  }
+  .step:last-child .step-line { display: block; right: 30%; background: linear-gradient(to right, var(--color-gold-line), transparent); }
+  .step + .step > .step-riser {
+    display: block;
+    position: absolute;
+    left: 6px;
+    top: 6px;
+    width: 1px;
+    height: var(--rise);
+    background: var(--color-gold-line);
+    transform-origin: bottom center;
+  }
+  .step-node { top: 0; }
+  .step-copy { padding-left: 1.5rem; }
+  .step-title { font-size: 1.24rem; }
+}
+@media (min-width: 1280px) {
+  .steps { --rise: 40px; }
+  .step-title { font-size: 1.42rem; }
+}
+
+/* 2 · Rings: numbered rings joined by a line */
+.rings { --beat: 280ms; display: grid; gap: 2.4rem; }
+.ring-step { position: relative; padding-left: 5.6rem; min-height: 4.5rem; }
+.ring {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 4.25rem;
+  height: 4.25rem;
+  border-radius: 50%;
+  border: 1px solid var(--color-gold-line);
+  background: var(--color-cream);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  color: var(--color-brown);
+  box-shadow: 0 0 0 7px color-mix(in srgb, var(--color-gold) 13%, transparent);
+}
+.ring-step:last-child .ring { background: var(--color-gold); border-color: var(--color-gold); }
+.ring-link {
+  position: absolute;
+  left: 2.125rem;
+  top: 4.25rem;
+  bottom: -2.4rem;
+  width: 1px;
+  background: var(--color-gold-line);
+  transform-origin: top center;
+}
+.ring-step:last-child .ring-link { display: none; }
+.ring-copy .step-title { margin-top: 0.35rem; }
+@media (min-width: 1024px) {
+  .rings { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
+  .ring-step { padding: 6rem 1.75rem 0 0; min-height: 0; }
+  .ring-link {
+    left: 4.25rem;
+    right: 0;
+    top: 2.125rem;
+    bottom: auto;
+    width: auto;
+    height: 1px;
+    transform-origin: left center;
+  }
+  /* small arrow head where the line meets the next ring */
+  .ring-link::after {
+    content: "";
+    position: absolute;
+    right: 9px;
+    top: -3.5px;
+    width: 7px;
+    height: 7px;
+    border-top: 1px solid var(--color-gold-line);
+    border-right: 1px solid var(--color-gold-line);
+    transform: rotate(45deg);
+  }
+  .ring-copy .step-title { font-size: 1.4rem; }
+}
+
+/* Draw-in choreography (one orchestrated moment per graphic) */
+@media (prefers-reduced-motion: no-preference) {
+  .draws .step-node,
+  .draws .ring {
+    opacity: 0;
+    transform: scale(0.4);
+    transition: opacity 0.4s var(--ease-out) calc(var(--i) * var(--beat)), transform 0.5s var(--ease-out) calc(var(--i) * var(--beat));
+  }
+  .draws .step-riser {
+    transform: scaleY(0);
+    transition: transform 0.22s linear calc(var(--i) * var(--beat) - 200ms);
+  }
+  .draws .step-line,
+  .draws .ring-link {
+    transform: scaleX(0);
+    transition: transform 0.5s var(--ease-out) calc(var(--i) * var(--beat) + 120ms);
+  }
+  .draws .step-copy,
+  .draws .ring-copy {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.55s var(--ease-out) calc(var(--i) * var(--beat) + 120ms), transform 0.55s var(--ease-out) calc(var(--i) * var(--beat) + 120ms);
+  }
+  @media (max-width: 1023px) {
+    .draws .step-line, .draws .ring-link { transform: scaleY(0); }
+  }
+  .draws.is-drawn .step-node,
+  .draws.is-drawn .ring { opacity: 1; transform: none; }
+  .draws.is-drawn .step-riser,
+  .draws.is-drawn .step-line,
+  .draws.is-drawn .ring-link { transform: none; }
+  .draws.is-drawn .step-copy,
+  .draws.is-drawn .ring-copy { opacity: 1; transform: none; }
+}
+
+/* Explanations: on wide screens each one sits under its station (3 + 4 share one) */
+.explain > div {
+  display: grid;
+  gap: 0.4rem;
+  padding: 1.25rem 0;
+  border-top: 1px solid color-mix(in srgb, var(--color-gold-line) 70%, transparent);
+}
+.explain dt {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.12rem;
+  line-height: 1.3;
+  color: var(--color-brown);
+}
+.explain dd { font-size: 0.98rem; line-height: 1.7; color: var(--color-brown-soft); }
+@media (min-width: 768px) and (max-width: 1279px) {
+  .explain > div { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2.5rem; align-items: baseline; }
+  .explain > div:last-child { border-bottom: 1px solid color-mix(in srgb, var(--color-gold-line) 70%, transparent); }
+}
+@media (min-width: 1280px) {
+  .explain { display: grid; grid-template-columns: 1fr 1fr 2fr 1fr 1fr; }
+  .explain > div { align-content: start; padding: 1.4rem 1.4rem 0 0; border-top: 0; position: relative; }
+  .explain > div::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 1.4rem;
+    top: 0;
+    height: 1px;
+    background: var(--color-gold-line);
+  }
+  .explain dt { font-size: 1.02rem; }
+  .explain dd { font-size: 0.93rem; line-height: 1.65; }
+}
+
+/* Quote: Pinyon Script with a Bodoni quotation mark (WordPress blockquote look, in the brand fonts) */
+.quote-mark {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-variation-settings: "opsz" 6;
+  font-size: 6.5rem;
+  line-height: 0.62;
+  height: 2.6rem;
+  color: var(--color-gold);
+}
+.quote-script {
+  font-family: var(--font-pinyon);
+  font-size: 1.95rem;
+  line-height: 1.38;
+  color: var(--color-brown);
+}
+@media (min-width: 768px) { .quote-script { font-size: 2.5rem; } }
+@media (min-width: 1280px) { .quote-script { font-size: 2.9rem; } }
+.byline {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.9;
+  color: var(--color-brown-soft);
+}
+
+/* Golden frame (Resilienz Coaching + Women) */
+.gold-frame {
+  position: relative;
+  border: 2px solid var(--color-gold);   /* #D2B799, the client's accent gold */
+  padding: 2.25rem 1.5rem 2.5rem;
+  background: var(--color-cream);
+}
+.gold-frame::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid var(--color-gold);
+  pointer-events: none;
+}
+@media (min-width: 768px) { .gold-frame { padding: 3.5rem 3rem 3.75rem; } }
+@media (min-width: 1280px) { .gold-frame { padding: 4.5rem 4.5rem 4.75rem; } }
+.gold-divider { height: 1px; background: var(--color-gold); }
+@media (min-width: 1024px) {
+  .gold-divider { width: 1px; height: auto; align-self: stretch; }
+}
+.chip {
+  display: inline-flex;
+  border: 1px solid var(--color-gold-line);
+  border-radius: 999px;
+  padding: 0.5rem 1.05rem;
+  font-size: 0.86rem;
+  letter-spacing: 0.04em;
+  color: var(--color-brown);
+  background: color-mix(in srgb, var(--color-gold) 14%, var(--color-cream));
+}
+
+/* ── The three offers ── */
+.plan {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 2.25rem 1.6rem 2rem;
+  background: var(--color-cream-soft);
+  border: 1px solid color-mix(in srgb, var(--color-gold) 55%, transparent);
+  transition: border-color 0.5s var(--ease-out), background-color 0.5s var(--ease-out);
+}
+.plan:hover { border-color: var(--color-gold); }
+@media (min-width: 1280px) { .plan { padding: 2.75rem 2.25rem 2.25rem; } }
+.plan-name {
+  font-family: var(--font-display);
+  font-weight: 540;
+  font-variation-settings: "opsz" 12;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-size: 1.32rem;
+  line-height: 1.2;
+  color: var(--color-brown);
+}
+@media (min-width: 1280px) { .plan-name { font-size: 1.5rem; } }
+.plan-tag {
+  font-family: var(--font-pinyon);
+  font-size: 1.42rem;
+  line-height: 1.28;
+  color: var(--color-burgundy);
+}
+@media (min-width: 1280px) { .plan-tag { font-size: 1.52rem; } }
+.plan-h {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.18rem;
+  letter-spacing: 0.02em;
+  color: var(--color-brown);
+}
+.plan-small { font-size: 0.93rem; line-height: 1.7; color: var(--color-brown-soft); }
+.plan-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-weight: 500;
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-brown);
+  border-bottom: 1px solid var(--color-gold-line);
+  padding-bottom: 0.35rem;
+  cursor: pointer;
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+.plan-toggle:hover { color: var(--color-burgundy); border-color: var(--color-burgundy); }
+.plan-toggle .faq-icon { margin-top: 0; }
+[data-open="true"] > .plan-toggle .faq-icon::after,
+.plan-toggle[aria-expanded="true"] .faq-icon::after { transform: rotate(90deg); opacity: 0; }
+.fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.5s cubic-bezier(0.2, 0.6, 0.2, 1);
+}
+.fold[data-open="true"] { grid-template-rows: 1fr; }
+.fold > div { overflow: hidden; min-height: 0; }
+
+.secret {
+  border: 1px solid color-mix(in srgb, var(--color-gold) 60%, transparent);
+  background: color-mix(in srgb, var(--color-gold) 16%, var(--color-cream));
+  padding: 1.5rem 1.35rem 1.6rem;
+}
+
+/* Tabs (layout B) */
+.tabs { display: grid; gap: 0; border-bottom: 1px solid var(--color-gold-line); }
+@media (min-width: 768px) { .tabs { grid-template-columns: repeat(3, 1fr); } }
+.tab {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: flex-start;
+  text-align: left;
+  padding: 1.25rem 1.25rem 1.2rem;
+  cursor: pointer;
+  border: 1px solid transparent;
+  border-bottom: 0;
+  color: var(--color-brown-soft);
+  transition: background-color 0.4s var(--ease-out), color 0.4s var(--ease-out);
+}
+.tab:hover { color: var(--color-brown); }
+.tab[aria-selected="true"] {
+  background: var(--color-cream-soft);
+  border-color: var(--color-gold-line);
+  color: var(--color-brown);
+  box-shadow: inset 0 2px 0 0 var(--color-gold);
+}
+
+/* Layout switch — visible in the kickoff demo only */
+.demo-switch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 0.9rem;
+  padding: 0.8rem 1rem;
+  border: 1px dashed var(--color-gold-line);
+  background: color-mix(in srgb, var(--color-cream-soft) 80%, transparent);
+  font-size: 0.8rem;
+  color: var(--color-brown-soft);
+}
+.demo-switch button {
+  border: 1px solid var(--color-gold-line);
+  border-radius: 999px;
+  padding: 0.38rem 0.95rem;
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-brown);
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+.demo-switch button:hover { border-color: var(--color-brown); }
+.demo-switch button[aria-pressed="true"] {
+  background: var(--color-brown);
+  border-color: var(--color-brown);
+  color: var(--color-cream);
+}
+
+/* "Für alle Angebote verbindlich" — box that opens */
+.bind-box {
+  border-top: 1px solid var(--color-gold-line);
+  padding-top: 0.4rem;
+}
+.bind-btn {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.25rem;
+  padding: 1.1rem 0 0.2rem;
+  text-align: left;
+  cursor: pointer;
+}
+.bind-btn .faq-icon { flex: none; margin-top: 0.35rem; }
+.bind-btn[aria-expanded="true"] .faq-icon::after { transform: rotate(90deg); opacity: 0; }
+
+/* "Ready to invest in yourself?" — one line on a long gold line */
+.gold-line-title {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+.gold-line-title::before,
+.gold-line-title::after {
+  content: "";
+  flex: 1 1 0;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--color-gold) 18%, var(--color-gold));
+}
+.gold-line-title::after {
+  background: linear-gradient(to left, transparent, var(--color-gold) 18%, var(--color-gold));
+}
+.gold-line-title > span {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.05rem, 4.6vw, 2.6rem);
+  line-height: 1.1;
+  white-space: nowrap;
+  color: var(--color-brown);
+}
+@media (min-width: 768px) { .gold-line-title { gap: 2.25rem; } }
+.gold-diamond {
+  width: 7px;
+  height: 7px;
+  transform: rotate(45deg);
+  background: var(--color-gold);
+  margin-inline: auto;
+}
+
+/* ── Blog article ── */
+.post { --cap: 2.9; }
+.post-body p {
+  font-size: 1.06rem;
+  line-height: 1.85;
+  color: var(--color-brown);
+  margin-top: 1.35rem;
+}
+@media (min-width: 1024px) { .post-body p { font-size: 1.12rem; } }
+/* H2 with an enlarged initial: ONE h2 element, the letter is styled by CSS only (no image, no extra element) */
+.post h2,
+.post .h2-specimen {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.42rem;
+  line-height: 1.25;
+  color: var(--color-brown);
+  margin-top: 3.25rem;
+  text-wrap: pretty;
+}
+.post h2::first-letter,
+.post .h2-specimen::first-letter {
+  font-family: var(--font-display);
+  font-weight: 700;            /* heavy, high-contrast initial as in the client's example */
+  font-variation-settings: "opsz" 96;
+  font-size: 1.9em;            /* clearly smaller on the phone */
+  line-height: 0.9;
+  margin-right: 0.02em;
+  color: var(--color-brown);
+}
+@media (min-width: 768px) {
+  .post h2, .post .h2-specimen { font-size: 1.85rem; margin-top: 4.25rem; }
+  .post h2::first-letter, .post .h2-specimen::first-letter { font-size: calc(var(--cap) * 1em); }
+}
+/* Variant 2 — as in her reference: large Bodoni initial, the rest of the H2 in Manrope */
+.post[data-cap="2"] h2,
+.post[data-cap="2"] .h2-specimen {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 1.12rem;
+  letter-spacing: 0.02em;
+  line-height: 1.35;
+}
+.post[data-cap="2"] h2::first-letter,
+.post[data-cap="2"] .h2-specimen::first-letter {
+  font-size: 2.5em;
+  color: var(--color-brown);
+  margin-right: 0.06em;
+}
+@media (min-width: 768px) {
+  .post[data-cap="2"] h2, .post[data-cap="2"] .h2-specimen { font-size: 1.2rem; }
+  .post[data-cap="2"] h2::first-letter, .post[data-cap="2"] .h2-specimen::first-letter { font-size: 4em; }
+}
+.spec-table { width: 100%; border-collapse: collapse; }
+.spec-table th,
+.spec-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.95rem 0;
+  border-top: 1px solid color-mix(in srgb, var(--color-gold-line) 70%, transparent);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+.spec-table th {
+  width: 34%;
+  padding-right: 1.25rem;
+  font-family: var(--font-caviar);
+  font-weight: 700;
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-brown-soft);
+}
+.spec-table td { color: var(--color-brown); overflow-wrap: anywhere; }
+.spec-table code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.86rem; }
+
+/* Long CTA labels wrap inside narrow phones instead of pushing the page sideways (all pages) */
+@media (max-width: 520px) {
+  .btn { min-width: 0; flex: 0 1 auto; white-space: normal; }
+}
+
+/* CTA that fits its column (three side by side under the offers) */
+.sub .btn-fit {
+  width: 100%;
+  max-width: 24rem;
+  min-width: 0;
+  flex: 0 1 auto;
+  justify-content: center;
+  text-align: center;
+  white-space: normal;
+  padding: 1rem 1.1rem;
+  font-size: 0.76rem;
+  letter-spacing: 0.1em;
+  gap: 0.6rem;
+}
+/* Offer cards (layout A): name on one line, price beneath, so the three heads line up */
+.plan-head-stack { display: flex; flex-direction: column; align-items: flex-start; gap: 0.9rem; }
+.plan-head-stack .plan-name { font-size: 1.22rem; white-space: nowrap; }
+@media (min-width: 1024px) and (max-width: 1279px) { .plan-head-stack .plan-name { font-size: 1.05rem; } }
+
+@media (max-width: 640px) {
+  .spec-table th, .spec-table td { display: block; width: 100%; }
+  .spec-table th { padding-bottom: 0.2rem; }
+  .spec-table td { border-top: 0; padding-top: 0; }
+}
+
+/* ─── Offer page, richer pass (25 Nov) ─── */
+.scroll-line {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  z-index: 60;
+  background: linear-gradient(to right, var(--color-gold-line), var(--color-gold));
+  transform: scaleX(0);
+  transform-origin: left center;
+  pointer-events: none;
+}
+/* Portrait in an arch with a fine gold outline set off behind it */
+.arch-wrap { position: relative; }
+.arch-wrap::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--color-gold-line);
+  border-radius: 999px 999px 0 0;
+  transform: translate(16px, -16px);
+  opacity: 0.85;
+  pointer-events: none;
+}
+.arch-wrap .frame { border-radius: 999px 999px 0 0; position: relative; }
+/* Round portrait with gold ring (centre of the golden frame) */
+.medallion {
+  width: 9.5rem;
+  height: 9.5rem;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--color-cream-deep);
+  box-shadow: 0 0 0 6px var(--color-cream), 0 0 0 7px var(--color-gold);
+  flex: none;
+}
+@media (min-width: 1024px) { .medallion { width: 11.5rem; height: 11.5rem; } }
+.medallion img { width: 100%; height: 100%; object-fit: cover; object-position: center 18%; }
+.vline { width: 1px; flex: 1 1 auto; min-height: 2.5rem; background: color-mix(in srgb, var(--color-gold) 75%, transparent); }
+/* List with fine gold diamonds — the client's own bullet lists */
+.dlist { display: grid; }
+.dlist > li {
+  position: relative;
+  padding: 1.05rem 0 1.05rem 2rem;
+  border-top: 1px solid color-mix(in srgb, var(--color-gold-line) 60%, transparent);
+  font-size: 1.04rem;
+  line-height: 1.65;
+  color: var(--color-brown);
+}
+.dlist > li::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 1.72rem;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-gold);
+}
+.dlist.is-plain > li { border-top: 0; padding-top: 0.5rem; padding-bottom: 0.5rem; }
+.dlist.is-plain > li::before { top: 1.17rem; }
+@media (min-width: 1024px) { .dlist > li { font-size: 1.08rem; } }
+@media (min-width: 768px) {
+  .dlist.is-2col { grid-template-columns: 1fr 1fr; column-gap: 3.5rem; }
+  .dlist.is-2col > li:nth-last-child(-n + 2) { border-bottom: 1px solid color-mix(in srgb, var(--color-gold-line) 60%, transparent); }
+}
+@media (max-width: 767px) {
+  .dlist.is-2col > li:last-child { border-bottom: 1px solid color-mix(in srgb, var(--color-gold-line) 60%, transparent); }
+}
+/* Golden frame: small gold diamonds on the four corners */
+.gold-frame .corner {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  background: var(--color-gold);
+  transform: rotate(45deg);
+}
+.gold-frame .corner.tl { left: -6px; top: -6px; }
+.gold-frame .corner.tr { right: -6px; top: -6px; }
+.gold-frame .corner.bl { left: -6px; bottom: -6px; }
+.gold-frame .corner.br { right: -6px; bottom: -6px; }
+/* Offer cards: gold top edge, quiet lift */
+.plan { border-top: 2px solid var(--color-gold); transition: border-color 0.5s var(--ease-out), box-shadow 0.6s var(--ease-out), transform 0.6s var(--ease-out); }
+.plan:hover { box-shadow: 0 24px 50px -34px rgba(74, 52, 52, 0.45); }
+/* "Ready to invest in yourself?" — the long gold line draws out from the centre */
+.gold-line-title::before,
+.gold-line-title::after { height: 1px; }
+@media (prefers-reduced-motion: no-preference) {
+  .reveal .gold-line-title::before { transform: scaleX(0); transform-origin: right center; transition: transform 1.1s var(--ease-out) 250ms; }
+  .reveal .gold-line-title::after { transform: scaleX(0); transform-origin: left center; transition: transform 1.1s var(--ease-out) 250ms; }
+  .reveal.is-visible .gold-line-title::before,
+  .reveal.is-visible .gold-line-title::after { transform: none; }
+}
+.ornament { display: flex; align-items: center; justify-content: center; gap: 0.55rem; }
+.ornament i { display: block; width: 5px; height: 5px; transform: rotate(45deg); background: var(--color-gold); }
+.ornament i:nth-child(2) { width: 9px; height: 9px; }
+/* Offer-page headline: one typography, three lines that never re-wrap (same idea as the homepage hero) */
+@media (min-width: 640px) {
+  .offer-h1 .line { white-space: nowrap; }
+  @supports (font-size: 1cqw) {
+    .offer-h1 { font-size: clamp(1.15rem, 5.95cqw, 3.3rem); }
+  }
+}
+@media (max-width: 639px) {
+  .offer-h1 { font-size: 1.72rem; line-height: 1.22; }
+}
+
+/* Offers side by side with everything visible: the shorter cards stay in view while the longest is read
+   (top offset is set per card in components/OfferPlans.tsx) */
+@media (min-width: 1024px) {
+  .plan.is-sticky { position: sticky; }
+}
+
+/* ─── Changes after the kickoff call (27 Nov) ─── */
+/* Quote: plain quotation marks, set inline with the script text */
+.quote-script { hanging-punctuation: first; }
+/* Golden frame: photograph on top of the left half; on wide screens it stretches to even out the two halves */
+.frame-photo { position: relative; overflow: hidden; aspect-ratio: 4 / 3; background: var(--color-cream-deep); }
+.frame-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 58% 78%; } /* the glass she holds has to stay in the picture */
+@media (min-width: 1024px) {
+  .frame-photo { aspect-ratio: auto; flex: 1 1 auto; min-height: 17rem; }
+}
+/* Final call to action, more presence */
+.sub .btn-lg { padding: 1.35rem 2.6rem; font-size: 0.98rem; letter-spacing: 0.16em; }
+@media (max-width: 520px) { .sub .btn-lg { padding: 1.15rem 1.4rem; font-size: 0.86rem; letter-spacing: 0.12em; } }
+
+/* ─── Client feedback of 29 Nov ("Feedback Penaxis") ─── */
+/* Lists: fine gold dashes instead of dots */
+.dlist > li::before {
+  left: 0;
+  top: calc(1.05rem + 0.825em);
+  width: 16px;
+  height: 1px;
+  border-radius: 0;
+  background: var(--color-gold);
+}
+.dlist.is-plain > li::before { top: calc(0.5rem + 0.825em); }
+
+/* Faint photograph on the plain cream ground (gain points) */
+.haltung-bg.on-cream::after {
+  background:
+    linear-gradient(to bottom, var(--color-cream) 0%, transparent 30%, transparent 70%, var(--color-cream) 100%),
+    radial-gradient(ellipse at center, transparent 30%, color-mix(in srgb, var(--color-cream) 70%, transparent) 100%);
+}
+
+/* Graphic 1: explanation headings a little heavier */
+.explain dt { font-weight: 660; }
+
+/* Graphic 1 on phones and tablets: every explanation sits with its station instead of in a separate list below */
+.step-detail { display: none; }
+@media (max-width: 1023px) {
+  .explain-wide { display: none; }
+  .step-detail { display: block; margin-top: 0.7rem; max-width: 34rem; }
+  .step-lead {
+    font-family: var(--font-display);
+    font-weight: 660;
+    font-size: 1.04rem;
+    line-height: 1.3;
+    color: var(--color-brown);
+  }
+  .step-detail .step-text { margin-top: 0.35rem; font-size: 1rem; line-height: 1.65; }
+  .steps .step { padding-bottom: 2.4rem; }
+  .steps .step-title { font-size: 1.42rem; }
+}
+
+/* Quote in Pinyon Script: smaller — three lines on a desktop, four on a phone (it was six) */
+.quote-script { font-size: 1.5rem; line-height: 1.34; }
+@media (min-width: 768px) { .quote-script { font-size: 2rem; } }
+@media (min-width: 1280px) { .quote-script { font-size: 2.3rem; } }
+
+/* "Mental Reconditioning" text: new lines before "Step by step" and "Metacognition".
+   On phones only "Step by step" opens a new paragraph; the gap before "Metacognition" was taken out again
+   at the client's request (1 Dec): it starts on the next line, so the passage is shorter to scroll. */
+.mr-flow > span { display: block; }
+@media (max-width: 767px) {
+  .mr-flow > span:nth-child(2) { margin-top: 1.25rem; }
+}
+
+/* Self-presentation on the offer page: running text, a touch larger than body copy, no headline */
+.story-lead { font-size: 1.1rem; line-height: 1.8; color: var(--color-brown); }
+@media (min-width: 1024px) { .story-lead { font-size: 1.18rem; } }
+
+/* "Die folgenden Punkte sind für alle Angebote verbindlich": Bodoni Moda, larger, in the accent colour */
+.bind-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-variation-settings: "opsz" 28;
+  font-size: 1.5rem;
+  line-height: 1.22;
+  color: var(--color-burgundy);
+}
+@media (min-width: 1280px) { .bind-title { font-size: 1.7rem; } }
+.bind-btn .faq-icon { margin-top: 0.7rem; }
+
+/* Offer-page headline on phones: "CONSULTING, MENTORING" always stays on one line */
+@media (max-width: 639px) {
+  .offer-h1 { font-size: clamp(1.3rem, 7.3cqw, 1.9rem); line-height: 1.22; }
+  /* first line may wrap; lines two and three are each one unbreakable line */
+  .offer-h1 .line:nth-child(n + 2) { display: block; white-space: nowrap; }
+  .offer-h1 .line:nth-child(n + 2)::after { content: none; }
+}
+
+/* Blog H2 (client's choice, 29 Nov): her example — heavy initial, heading in Manrope — but larger,
+   so that on a phone it no longer reads like body text */
+.post[data-cap="2"] h2 {
+  font-size: 1.4rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.005em;
+  margin-top: 3.4rem;
+}
+.post[data-cap="2"] h2::first-letter { font-size: 2.3em; }
+@media (min-width: 768px) {
+  .post[data-cap="2"] h2 { font-size: 1.62rem; margin-top: 4.25rem; }
+  .post[data-cap="2"] h2::first-letter { font-size: 3.1em; }
+}
+.post-body > p:first-child { margin-top: 0; }
+/* Lists in an article: fine gold dashes, as on the offer page */
+.post-body ul { margin-top: 1.1rem; display: grid; gap: 0.7rem; }
+.post-body li {
+  position: relative;
+  padding-left: 2rem;
+  font-size: 1.06rem;
+  line-height: 1.75;
+  color: var(--color-brown);
+}
+.post-body li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.875em;
+  width: 16px;
+  height: 1px;
+  background: var(--color-gold);
+}
+@media (min-width: 1024px) { .post-body li { font-size: 1.12rem; } }
+.post-body strong { font-weight: 700; }
+
+/* ─── About page (second pass, 30 Nov) ─── */
+/* Headline: italic, as the client set it on her board; always exactly two lines, sized to its column */
+.about-hero-copy { container-type: inline-size; }
+.about-h1 {
+  font-style: italic;
+  font-weight: 430;
+  font-size: 2.2rem;
+  line-height: 1.06;
+}
+.about-h1 > span { display: block; white-space: nowrap; }
+@supports (font-size: 1cqw) {
+  .about-h1 { font-size: clamp(1.6rem, 8.7cqw, 4.7rem); }
+}
+/* her first sentence (bold on the board) opens the page */
+.about-open {
+  font-weight: 700;
+  font-size: 1.18rem;
+  line-height: 1.6;
+  color: var(--color-brown);
+  max-width: 36rem;
+}
+@media (min-width: 1024px) { .about-open { font-size: 1.34rem; line-height: 1.55; } }
+
+/* Long read: her bold words carry the skim path, so bold is clearly heavier and darker than the text */
+.about-body p {
+  font-size: 1.06rem;
+  line-height: 1.85;
+  color: color-mix(in srgb, var(--color-brown) 84%, var(--color-cream));
+  margin-top: 1.5rem;
+}
+.about-body > p:first-child { margin-top: 0; }
+@media (min-width: 1024px) { .about-body p { font-size: 1.12rem; } }
+.about-body strong { font-weight: 700; color: var(--color-brown); }
+.about-body em { font-style: italic; }
+/* paragraphs she set entirely in bold */
+.about-body .about-lead {
+  font-weight: 700;
+  color: var(--color-brown);
+  font-size: 1.2rem;
+  line-height: 1.55;
+  margin-top: 2.4rem;
+}
+.about-body > .about-lead:first-child { margin-top: 0; }
+@media (min-width: 1024px) { .about-body .about-lead { font-size: 1.36rem; } }
+/* the refrain: her short English lines, bold on a line of their own, in the italic Bodoni of the headline */
+.about-body .about-say {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 440;
+  font-variation-settings: "opsz" 28;
+  font-size: clamp(1.55rem, 6.4vw, 1.9rem);
+  line-height: 1.22;
+  color: var(--color-brown);
+  margin-top: 2.6rem;
+  padding-top: 2.2rem;
+  position: relative;
+  text-wrap: balance;
+}
+.about-body .about-say::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 3rem;
+  height: 1px;
+  background: var(--color-gold);
+}
+.about-body .about-say.is-big { font-size: clamp(1.55rem, 7.1vw, 2.4rem); text-wrap: wrap; }
+@media (min-width: 1024px) {
+  .about-body .about-say { font-size: 2.15rem; margin-top: 3.2rem; padding-top: 2.6rem; }
+  .about-body .about-say.is-big { font-size: 2.3rem; line-height: 1.14; }
+}
+.about-body .about-say + p { margin-top: 2.6rem; }
+.about-body .about-say + .about-after-say { margin-top: 1.1rem; }
+.about-body .about-gap { margin-top: 2.6rem; }
+/* the paragraph she set in italics */
+.about-body .about-aside {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.22rem;
+  line-height: 1.5;
+  color: var(--color-brown);
+  padding: 0.2rem 0 0.2rem 1.5rem;
+  border-left: 1px solid var(--color-gold);
+  margin-top: 2.4rem;
+  margin-bottom: 2.4rem;
+}
+.about-body .about-aside strong { font-weight: 640; }
+@media (min-width: 1024px) { .about-body .about-aside { font-size: 1.42rem; padding-left: 2rem; } }
+
+/* The journey: years from her own text as stations on a fine gold line (cf. graphic 1 on the offer page) */
+.chapter-mark span {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-variation-settings: "opsz" 60;
+  font-size: 3.4rem;
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  color: var(--color-gold);
+}
+.chapter-mark { margin-bottom: 1.6rem; }
+.chapter.is-plain .chapter-mark { display: none; }
+.chapter + .chapter.is-plain { margin-top: 2.6rem; }
+.chapter + .chapter { margin-top: 4.5rem; }
+.chapter-photo { margin: 3rem auto 0; max-width: 360px; }
+.chapter-text { max-width: 44rem; }
+@media (min-width: 1024px) {
+  .chapter {
+    display: grid;
+    grid-template-columns: minmax(0, 2.6fr) minmax(0, 6.4fr) minmax(0, 3fr);
+    column-gap: 0;
+    align-items: stretch;
+  }
+  .chapter + .chapter, .chapter + .chapter.is-plain { margin-top: 0; }
+  .chapter.is-plain .chapter-mark { display: block; }
+  .chapter-mark { margin: 0; padding: 0 3.25rem 0 0; text-align: right; }
+  .chapter-mark span { position: sticky; top: 9.5rem; font-size: 3.6rem; padding-bottom: 4rem; }
+  .chapter-text {
+    position: relative;
+    max-width: none;
+    padding: 0.9rem 0 5.5rem 3.5rem;
+    border-left: 1px solid var(--color-gold-line);
+  }
+  .chapter.is-end .chapter-text { padding-bottom: 0.5rem; }
+  .chapter.is-plain .chapter-text::before { display: none; }
+  /* station on the line */
+  .chapter-text::before {
+    content: "";
+    position: absolute;
+    left: -7px;
+    top: 1.55rem;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    border: 1px solid var(--color-gold-line);
+    background: var(--color-cream-soft);
+  }
+  .chapter.is-final .chapter-text::before {
+    background: var(--color-gold);
+    border-color: var(--color-gold);
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--color-gold) 28%, transparent);
+  }
+  .chapter-photo { margin: 0; max-width: none; padding: 0 0 5.5rem 3.5rem; align-self: end; }
+}
+@media (min-width: 1280px) {
+  .chapter-mark span { font-size: 4.8rem; }
+  .chapter-text { padding-left: 4.5rem; }
+  .chapter-photo { padding-left: 4.5rem; }
+}
+
+/* Closing lines and signature */
+.about-final-pre { font-size: 1.06rem; line-height: 1.8; color: color-mix(in srgb, var(--color-brown) 84%, var(--color-cream)); }
+@media (min-width: 1024px) { .about-final-pre { font-size: 1.12rem; } }
+.about-final {
+  font-style: italic;
+  font-weight: 430;
+  font-size: clamp(1.9rem, 8.4vw, 2.6rem);
+  line-height: 1.12;
+  color: var(--color-brown);
+  max-width: 17ch;
+  margin: 1.1rem auto 0;
+  text-wrap: balance;
+}
+@media (min-width: 768px) { .about-final { font-size: clamp(2.8rem, 5vw, 4.4rem); max-width: 20ch; } }
+.about-sign {
+  font-size: 2.4rem;
+  line-height: 1.1;
+  color: var(--color-burgundy);
+  margin-top: 2.6rem;
+}
+@media (min-width: 768px) { .about-sign { font-size: 3rem; } }
+
+/* ─── Blog overview (second pass, 30 Nov) — after the client's example ─── */
+.post-feature { position: relative; display: grid; }
+.post-feature-img { aspect-ratio: 16 / 11; }
+.post-feature-img.mat::before { transform: translate(-14px, 14px); }
+.post-feature-img.mat.is-visible::before { transform: translate(-16px, 16px); }
+.post-feature-card {
+  position: relative;
+  z-index: 1;
+  background: var(--color-cream);
+  border: 1px solid color-mix(in srgb, var(--color-gold-line) 80%, transparent);
+  box-shadow: inset 0 2px 0 0 var(--color-gold);
+  padding: 1.9rem 1.5rem 2.1rem;
+  margin: -3.5rem 0.9rem 0;
+}
+@media (min-width: 900px) {
+  .post-feature { grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: center; }
+  .post-feature-img { grid-column: 1 / span 8; grid-row: 1; aspect-ratio: 16 / 10.5; }
+  .post-feature-img.mat::before { transform: translate(-18px, 18px); }
+  .post-feature-img.mat.is-visible::before { transform: translate(-22px, 22px); }
+  .post-feature-card { grid-column: 7 / span 6; grid-row: 1; margin: 0; padding: 3rem 3rem 3.2rem; }
+}
+@media (min-width: 1280px) {
+  .post-feature-card { grid-column: 8 / span 5; padding: 3.5rem 3.5rem 3.75rem; }
+}
+.post-title-link { transition: color 0.3s ease; }
+.post-title-link:hover { color: var(--color-burgundy); }
+/* section title on a gold line, set to the left */
+.gold-line-title.is-left::before { display: none; }
+.gold-line-title.is-left > span { font-size: clamp(1.5rem, 5.4vw, 2.2rem); }
+.post-card-img {
+  position: relative;
+  aspect-ratio: 16 / 10.5;
+  background: color-mix(in srgb, var(--color-cream-deep) 70%, var(--color-cream));
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.post-card-img img { width: 34%; height: auto; opacity: 0.2; }
+.post-card-img span {
+  position: absolute;
+  left: 1rem;
+  bottom: 0.9rem;
+  font-family: var(--font-caviar);
+  font-size: 0.64rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-brown-soft);
+}
+.post-card { transition: transform 0.5s var(--ease-out); }
+.post-card.is-placeholder h3,
+.post-card.is-placeholder p,
+.post-card.is-placeholder .textlink { opacity: 0.6; }
+@media (min-width: 1280px) { .about-body .about-say.is-big { font-size: 3rem; line-height: 1.12; } }
+@media (min-width: 1400px) { .chapter-mark span { font-size: 5.4rem; } }
+
+/* Underline taken over from the client's board (offer lists) */
+.rich-u { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
+
+/* ─── About + blog overview, third pass (2 Dec) ─── */
+/* The picture beside the 2023 part: larger, and with the same fine offset frame as her other portraits */
+.chapter-photo .mat { margin-right: 22px; margin-bottom: 22px; }
+@media (min-width: 1024px) {
+  .chapter { grid-template-columns: minmax(0, 2.6fr) minmax(0, 6fr) minmax(0, 3.4fr); }
+  .chapter-photo { padding-left: 2.5rem; padding-bottom: calc(5.5rem - 22px); }
+}
+@media (min-width: 1280px) { .chapter-photo { padding-left: 3rem; } }
+
+/* Her two-sentence line: one sentence per line on every screen, sized so the longer one always fits
+   (14.3 = width of the longer sentence in ems of this face) */
+.about-body .about-say.is-pair { text-wrap: wrap; font-size: min(1.9rem, calc((100vw - 3rem) / 14.3)); }
+.about-body .about-say.is-pair > span { display: block; white-space: nowrap; }
+@media (min-width: 768px) { .about-body .about-say.is-pair { font-size: 1.9rem; } }
+@media (min-width: 1024px) {
+  .about-body .about-say.is-pair { font-size: min(2.15rem, calc(((100vw - 7rem) * 0.5 - 3.5rem) / 14.3)); }
+}
+@media (min-width: 1280px) { .about-body .about-say.is-pair { font-size: 2.15rem; } }
+
+/* Phones and tablets have no side line: there each year stands on a fine gold line of its own,
+   so the stations still read as one journey */
+@media (max-width: 1023.98px) {
+  .chapter-mark { display: flex; align-items: center; gap: 1.1rem; }
+  .chapter-mark::after { content: ""; flex: 1; height: 1px; background: var(--color-gold-line); }
+}
+
+/* Blog overview: the long title of the newest article breaks into even lines and stays at four on wide screens */
+.post-feature-card h2 { text-wrap: balance; }
+@media (min-width: 1280px) {
+  .post-feature-card { padding: 3.25rem 3rem 3.5rem; }
+  .post-feature-card h2 { font-size: 1.85rem; }
+}
+@media (min-width: 1400px) { .post-feature-card h2 { font-size: 2.05rem; } }
+
+/* About headline: stays inside its column on the narrowest phones too; the English line is longer,
+   so it is set a little smaller to fill the column to the same degree as the German one */
+@supports (font-size: 1cqw) {
+  .about-h1 { font-size: clamp(1.3rem, 8.7cqw, 4.7rem); }
+  [lang="en"] .about-hero-copy .about-h1 { font-size: clamp(1.2rem, 8cqw, 4.3rem); }
+}
+/* small laptops and tablets held sideways: the card is narrow there, so the title is set smaller and the picture taller */
+@media (min-width: 900px) and (max-width: 1279.98px) {
+  .post-feature-img { aspect-ratio: 4 / 3; }
+  .post-feature-card { padding: 2.5rem 2.25rem 2.75rem; }
+  .post-feature-card h2 { font-size: 1.6rem; }
+}
+@media (max-width: 639.98px) { .post-feature-card h2 { font-size: 1.34rem; line-height: 1.2; } }
+
+/* Response-time label with a second part ("Montag-Freitag", client 4 Dec): one line where the box is wide
+   enough, otherwise the two parts stand one above the other inside the same outline */
+.pill-note.is-two { column-gap: 0.6em; border-radius: 1.1rem; }
+.pill-note.is-two > span { white-space: nowrap; }
+@container (max-width: 300px) {
+  .pill-note.is-two { flex-direction: column; align-items: center; row-gap: 0.12rem; padding: 0.4rem 0.95rem; }
+}
+
+/* ═════════ Client feedback of 3–4 Dec ═════════ */
+
+/* Photo frames get their height from padding instead of aspect-ratio. Safari sized the grid row of the
+   hero from a stale height, so the portrait hung out of its frame and flickered while scrolling. */
+.frame.ratio { aspect-ratio: auto; }
+.frame.ratio::before { content: ""; display: block; padding-top: var(--ratio, 125%); }
+.frame.ratio > img { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* the scroll drift moves in whole pixels and without a transition of its own (no flicker in Safari) */
+.drift { transition: none; }
+
+/* Square gold frame: also on a wrapper inside a revealed block, and mirrored to the left */
+.img-reveal.is-visible .mat::before { opacity: 0.8; transform: translate(22px, 22px); }
+.mat.is-left::before { transform: translate(-18px, 18px); }
+.mat.is-left.is-visible::before { transform: translate(-22px, 22px); }
+@media (prefers-reduced-motion: reduce) { .mat.is-left::before { transform: translate(-22px, 22px); } }
+
+/* Final call to action with a faint photograph behind it (homepage) */
+.cta-card { position: relative; overflow: hidden; }
+.cta-card > .haltung-bg ~ * { position: relative; }
+.haltung-bg.on-band img { opacity: 0.2; object-position: center 45%; }
+.haltung-bg.on-band::after {
+  background: radial-gradient(
+    ellipse at center,
+    transparent 35%,
+    color-mix(in srgb, color-mix(in srgb, var(--color-gold) 28%, var(--color-cream)) 65%, transparent) 100%
+  );
+}
+
+/* Buttons on phones: two lines at most, evenly broken */
+@media (max-width: 480px) {
+  .btn { white-space: normal; text-wrap: balance; letter-spacing: 0.08em; padding-inline: 1.15rem; gap: 0.6rem; font-size: clamp(0.66rem, 3.3vw, 0.84rem); }
+}
+/* six menu entries, the language switch and the button on one line on small laptops */
+@media (min-width: 1280px) and (max-width: 1399.98px) { .main-nav { gap: 1.5rem; } }
+
+/* ASCENT offer: the underline finer on desktop (phones stay as they are) */
+@media (min-width: 1024px) {
+  .rich-u { text-decoration-thickness: 0.5px; text-decoration-color: color-mix(in srgb, currentColor 60%, transparent); }
+}
+
+/* Offer boxes: the script lines a touch larger. The opening text and the duration are back in Manrope:
+   the client confirmed on 4 Dec that her original marking was right. */
+.plan-tag { font-size: 1.56rem; }
+@media (min-width: 1280px) { .plan-tag { font-size: 1.68rem; } }
+
+/* ─── About page, fourth pass: on desktop the story runs in landscape ─── */
+.spread + .spread { margin-top: 2.6rem; }
+.spread-photo { margin: 2.6rem auto 0; max-width: 360px; }
+.spread-photo .mat { margin-right: 22px; margin-bottom: 22px; }
+.chapter-mark span { font-size: 2.8rem; }
+@media (max-width: 1023.98px) {
+  .spread > .about-body + .about-body { margin-top: 1.5rem; }
+  .spread > .about-body + .about-body:has(> .about-lead:first-child),
+  .spread > .about-body + .about-body:has(> .about-aside:first-child) { margin-top: 2.4rem; }
+}
+@media (min-width: 1024px) {
+  /* the year on a slim rail at the left, the text in two columns across the rest of the width */
+  .chapter { grid-template-columns: 8.5rem minmax(0, 1fr); }
+  .chapter-mark { padding-right: 2rem; }
+  .chapter-mark span { font-size: 2.2rem; top: 10rem; padding-bottom: 3rem; }
+  .chapter-text { padding: 0.3rem 0 4.5rem 3rem; }
+  .chapter-text::before { top: 0.85rem; }
+  .spread { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 3.5rem; align-items: start; }
+  .spread + .spread { margin-top: 3.4rem; }
+  .spread.is-single { display: block; }
+  .spread.is-single .about-body { max-width: 52rem; }
+  .spread.has-photo { align-items: end; }
+  .spread-photo { margin: 0; max-width: none; }
+  .spread-photo .frame.ratio { --ratio: 66.667%; }
+  .spread-photo .frame.ratio > img { object-position: center 22%; }
+  /* the type one step smaller than before: it grew too loud towards the end */
+  .about-body p { font-size: 1.04rem; line-height: 1.8; }
+  .about-body .about-lead { font-size: 1.2rem; }
+  .about-body .about-say { font-size: 1.75rem; margin-top: 2.4rem; padding-top: 2rem; }
+  .about-body .about-say.is-big { font-size: 1.95rem; }
+  .about-body .about-say.is-pair { font-size: min(1.75rem, calc((100vw - 7rem - 11.5rem - 3.5rem) / 28.8)); }
+  .about-body .about-aside { font-size: 1.2rem; margin-bottom: 0; }
+  .about-final-pre { font-size: 1.04rem; }
+}
+@media (min-width: 1280px) {
+  .chapter { grid-template-columns: 10rem minmax(0, 1fr); }
+  .chapter-mark span { font-size: 2.6rem; }
+  .chapter-text { padding-left: 3.75rem; }
+  .spread { column-gap: 4.5rem; }
+  .about-body .about-say.is-pair { font-size: 1.75rem; }
+}
+/* closing claim and signature a little smaller */
+@media (min-width: 768px) {
+  .about-final { font-size: clamp(2.3rem, 3.6vw, 3.2rem); max-width: 22ch; }
+  .about-sign { font-size: 2.6rem; margin-top: 2.2rem; }
+}
+@media (max-width: 359px) { .cta-card .btn { font-size: 0.62rem; padding-inline: 0.9rem; } }
+@media (min-width: 1024px) { .spread.has-photo.is-top { align-items: start; } .spread.has-photo.is-top .spread-photo { padding-top: 0.5rem; } }
+
+/* ─── About page, fifth pass (client, 4 Dec evening): one wide column on desktop ───
+   "Horizontal" meant a single wide text column, each paragraph directly below the previous one,
+   with the photos beside the parts of the story they belong to. No second text column. */
+.spread:not(.has-photo) > .about-body + .about-body { margin-top: 1.5rem; }
+.spread:not(.has-photo) > .about-body + .about-body:has(> .about-lead:first-child),
+.spread:not(.has-photo) > .about-body + .about-body:has(> .about-aside:first-child) { margin-top: 2.4rem; }
+@media (min-width: 1024px) {
+  .spread { display: block; max-width: 56rem; }
+  .spread.is-single .about-body { max-width: none; }
+  .spread.has-photo { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); column-gap: 3.25rem; }
+  .about-body p { font-size: 1.08rem; line-height: 1.78; }
+  .about-body .about-say.is-pair { font-size: min(1.75rem, calc(((100vw - 7rem - 11.5rem) * 0.6 - 3.25rem) / 14.6)); }
+}
+@media (min-width: 1280px) {
+  .spread.has-photo { column-gap: 4rem; }
+  .about-body .about-say.is-pair { font-size: 1.75rem; }
+}
+@media (min-width: 1024px) {
+  /* the blocks with a photo use the full width, so the photo beside the text is not small */
+  .spread.has-photo { max-width: 68rem; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+}
+
+/* ═════════ About page, variant 2 (/about-v2, 7 Dec) ═════════
+   One text column that never changes position; on desktop the photo stays beside it and changes with the story. */
+.ab2-text { max-width: 44rem; }
+.ab2-panel { display: none; }
+.ab2-part { margin-top: 2.4rem; }
+.ab2-part.is-year { margin-top: 4.75rem; }
+.ab2-year {
+  display: flex; align-items: center; gap: 1.1rem; margin-bottom: 1.7rem;
+  font-family: var(--font-display); font-style: italic; font-weight: 400; font-size: 1.9rem; line-height: 1;
+  color: var(--color-gold-line);
+}
+.ab2-year::after { content: ""; flex: 1; height: 1px; background: color-mix(in srgb, var(--color-gold-line) 70%, transparent); }
+/* her bold stays where she set it, but lighter: it guides the eye without stopping it */
+.ab2 .about-open { font-weight: 560; }
+.ab2 .about-body strong { font-weight: 570; }
+.ab2 .about-body .about-lead { font-weight: 570; font-size: 1.14rem; }
+.ab2 .about-body .about-say strong, .ab2 .about-body .about-aside strong { font-weight: 600; }
+/* photos between the parts of the text (phones and tablets) */
+.ab2-inline-photo { margin: 2.8rem 22px 1.2rem 0; max-width: 380px; }
+.ab2-part > .ab2-inline-photo:first-child { margin-top: 0.4rem; margin-bottom: 2.6rem; }
+/* closing lines, in the same column and on the same left edge */
+.ab2-close { margin-top: 5rem; }
+.ab2-close .about-final { margin-left: 0; margin-right: 0; max-width: 18ch; font-size: clamp(1.9rem, 7.6vw, 2.5rem); }
+.ab2-close .about-sign { margin-top: 2rem; }
+
+/* the picture beside the story */
+.ab2-stack { width: min(100%, calc((100vh - 23rem) * 0.8)); min-width: 15rem; margin-left: auto; }
+.ab2-stack .mat { margin-right: 22px; }
+.ab2-stack .frame.ratio > img { opacity: 0; transition: opacity 0.28s ease; }
+.ab2-stack .frame.ratio > img.is-on, .ab2-stack .frame:hover > img.is-on { opacity: 1; transform: none; }
+/* the journey as a small line under the picture: it fills as the story moves through the years */
+.ab2-timeline { position: relative; height: 2.9rem; margin: calc(22px + 1.9rem) 22px 0 0; list-style: none; padding: 0; }
+.ab2-timeline::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: color-mix(in srgb, var(--color-gold-line) 55%, transparent); }
+.ab2-timeline::after {
+  content: ""; position: absolute; left: 0; top: -0.5px; height: 2px; width: var(--fill, 0%);
+  background: var(--color-gold-line); transition: width 0.45s cubic-bezier(0.2, 0.6, 0.2, 1);
+}
+.ab2-timeline li { position: absolute; top: 0; transform: translateX(-50%); padding-top: 0.95rem; white-space: nowrap; }
+.ab2-timeline li.is-first { transform: none; }
+.ab2-timeline li.is-last { transform: translateX(-100%); }
+.ab2-timeline li::before {
+  content: ""; position: absolute; top: -3.5px; left: calc(50% - 3.5px); width: 7px; height: 7px; border-radius: 50%; z-index: 1;
+  background: var(--color-cream); border: 1px solid var(--color-gold-line); transition: background 0.5s ease, transform 0.5s ease;
+}
+.ab2-timeline li.is-first::before { left: 0; }
+.ab2-timeline li.is-last::before { left: calc(100% - 7px); }
+.ab2-timeline li.is-past::before, .ab2-timeline li.is-now::before { background: var(--color-gold-line); }
+.ab2-timeline li.is-now::before { transform: scale(1.45); }
+.ab2-timeline li span {
+  font-family: var(--font-display); font-style: italic; font-size: 1.02rem; line-height: 1;
+  color: color-mix(in srgb, var(--color-brown-soft) 55%, transparent); transition: color 0.5s ease;
+}
+.ab2-timeline li.is-now span { color: var(--color-brown); }
+.ab2-stack .byline { margin-right: 22px; }
+
+@media (min-width: 1024px) {
+  .ab2-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); column-gap: clamp(3rem, 6vw, 6.5rem); align-items: start; }
+  .ab2-text { max-width: none; }
+  .ab2-panel { display: block; position: sticky; top: 9.75rem; }
+  .ab2-inline-photo { display: none; }
+  .ab2 .about-body p { font-size: 1.07rem; line-height: 1.8; }
+  .ab2 .about-body .about-lead { font-size: 1.17rem; }
+  .ab2 .about-body .about-say { font-size: 1.6rem; }
+  .ab2 .about-body .about-say.is-big { font-size: 1.8rem; }
+  .ab2 .about-body .about-say.is-pair { font-size: min(1.6rem, calc((100vw - 7rem) * 0.5 / 14.6)); }
+  .ab2 .about-body .about-aside { font-size: 1.16rem; }
+  .ab2-year { font-size: 2.1rem; }
+  .ab2-close .about-final { font-size: clamp(2.2rem, 3.2vw, 2.9rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ab2-stack .frame.ratio > img, .ab2-timeline::after, .ab2-timeline li::before, .ab2-timeline li span { transition: none; }
+  .ab2-stack .frame.ratio > img { transform: none; }
+}
+
+/* About variant 2: the name line under the timeline always stands on two lines (client, 8 Dec);
+   on a narrow panel the type shrinks slightly instead of breaking into a third line */
+.ab2-stack { container-type: inline-size; }
+.ab2-byline > span { display: block; white-space: nowrap; }
+@supports (font-size: 1cqw) { .ab2-byline { font-size: min(0.78rem, 4.3cqw); } }
+
+/* About variant 2: the closing lines stand centred on their own band again, as on the first design (client, 8 Dec) */
+.ab2-claim { background: color-mix(in srgb, var(--color-cream-deep) 55%, var(--color-cream)); }
+
+/* ── Legal pages (Impressum, Datenschutzerklärung and their English pages) ──────────────────────────
+   Quiet reading layout. Until the client's wording is in, every open place is a marked slot. */
+.legal section { margin-top: 2.6rem; padding-top: 1.5rem; border-top: 1px solid color-mix(in srgb, var(--color-gold-line) 55%, transparent); }
+/* long German compounds ("Datenschutzerklärung", "Wirtschaftsidentifikationsnummer") must fit a 320px phone:
+   the title scales with the screen, headings may break inside a word as a last resort */
+.legal-h1 { font-size: clamp(1.45rem, 7.4vw, 2.4rem); line-height: 1.1; overflow-wrap: anywhere; }
+@media (min-width: 640px) { .legal-h1 { font-size: 2.9rem; } }
+@media (min-width: 1024px) { .legal-h1 { font-size: 3.4rem; } }
+.legal h2 { font-size: 1.12rem; font-weight: 600; line-height: 1.4; letter-spacing: 0.01em; color: var(--color-brown); overflow-wrap: anywhere; }
+/* German compounds hyphenate properly; English headings wrap between words instead */
+main[lang="de"] .legal h2 { hyphens: auto; }
+.legal section p { margin-top: 0.55rem; font-size: 1.02rem; line-height: 1.7; color: var(--color-brown-soft); overflow-wrap: anywhere; }
+.legal h2 + p { margin-top: 0.9rem; }
+.legal-note {
+  margin-top: 1.9rem; padding: 0.95rem 1.15rem; border-radius: 14px;
+  background: color-mix(in srgb, var(--color-cream-deep) 70%, var(--color-cream));
+  font-size: 0.95rem; line-height: 1.6; color: var(--color-brown-soft);
+}
+.legal-note strong { font-weight: 600; color: var(--color-brown); }
+.legal section p.legal-slot {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35rem 0.75rem;
+  width: fit-content; max-width: 100%;
+  padding: 0.5rem 0.9rem; border: 1px dashed var(--color-gold-line); border-radius: 10px;
+  font-size: 0.95rem; line-height: 1.5; color: var(--color-brown);
+}
+.legal-slot > span { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; color: var(--color-burgundy); }
+@media (min-width: 1024px) { .legal h2 { font-size: 1.2rem; } .legal section p { font-size: 1.06rem; } }
+.legal section.is-plain { border-top: 0; padding-top: 0; margin-top: 2.2rem; }
+.legal section.is-plain p:first-child { margin-top: 0; color: var(--color-brown); font-weight: 600; }
+.legal-link { text-decoration: underline; text-decoration-color: var(--color-gold-line); text-underline-offset: 0.2em; }
+.legal-link:hover { color: var(--color-burgundy); }
+
+/* ── About on phones and tablets (client, 9 Dec): the same story as on desktop ──────────────────────
+   Each stage opens with its own picture, in the desktop order, and the timeline stays under the header. */
+.ab2-inline-photo.is-stage { margin: 0.2rem 22px 2.6rem 0; }
+.ab2-inline-photo .ab2-byline { margin-top: calc(22px + 1.1rem); }
+.ab2-bar {
+  position: sticky; top: var(--bar-top, 101px); z-index: 30;
+  margin: -2rem -1.5rem 2.4rem; padding: 0.85rem 1.5rem 0; /* flush under the header from the first moment */
+  background: color-mix(in srgb, var(--color-cream) 90%, transparent);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  box-shadow: 0 1px 0 0 rgba(201, 173, 140, 0.45);
+}
+.ab2-bar .ab2-timeline { margin: 0; height: 2.35rem; }
+.ab2-bar .ab2-timeline li { padding-top: 0.8rem; }
+.ab2-bar .ab2-timeline li span { font-size: 0.98rem; }
+@media (min-width: 768px) {
+  .ab2-bar { top: var(--bar-top, 121px); margin-top: -3.5rem; margin-left: -2.5rem; margin-right: -2.5rem; padding-left: 2.5rem; padding-right: 2.5rem; }
+}
+@media (min-width: 1024px) { .ab2-bar { display: none; } }
+
+/* ── Responsive pass of 10 Dec ───────────────────────────────────────────────────────────────────────
+   Small laptops and tablets in landscape (1024–1100px): the last step title of the staircase needs a little less room. */
+@media (min-width: 1024px) and (max-width: 1100px) { .step-title { font-size: 1.12rem; } }
+/* Tablets in portrait (768–1023px): the three plan buttons stand side by side and are narrow,
+   so their label gets tighter type and fits on two lines instead of three. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .sub .btn-fit { font-size: 0.72rem; letter-spacing: 0.06em; padding-inline: 0.9rem; gap: 0.5rem; text-wrap: balance; }
+}
+/* Tablets (640–1023px): a long button label may wrap onto two lines instead of pushing past its column
+   (the quote button on the 1:1 page reached the screen edge at 768px). Buttons that fit stay on one line. */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .sub .btn { max-width: 100%; min-width: 0; flex: 0 1 auto; white-space: normal; text-wrap: balance; }
+}
+
+/* ─── Blog photo shown whole (client, 10 Dec) ───
+   The article picture is no longer cut to a wide strip: it keeps its own proportions on the overview and in
+   the article, and the text card stands beside it (below it on phones) instead of lying over it. */
+.frame.is-whole img { height: auto; }
+.post-feature-img { aspect-ratio: auto; width: 100%; max-width: 27rem; margin-inline: auto; }
+.post-feature-card { margin: 2.25rem 0 0; }
+@media (min-width: 900px) {
+  .post-feature-img { grid-column: 1 / span 5; aspect-ratio: auto; max-width: none; margin: 0; }
+  .post-feature-card { grid-column: 6 / span 7; margin: 0 0 0 2.5rem; }
+}
+@media (min-width: 1280px) {
+  .post-feature-img { grid-column: 1 / span 4; }
+  .post-feature-card { grid-column: 6 / span 7; margin: 0; }
+}
+.post-photo { max-width: 31rem; }
+
+/* ─── Photo options (review page for the client, 11 Dec; not part of the website) ───
+   Each version of a section carries a slim bar that stays under the header while that version is on screen. */
+.opts-code {
+  display: inline-grid; place-items: center; flex: none;
+  min-width: 2.5rem; height: 1.9rem; padding: 0 0.55rem;
+  background: var(--color-brown); color: var(--color-cream);
+  font-family: var(--font-caviar); font-size: 0.86rem; letter-spacing: 0.1em;
+}
+.opts-code.is-large { min-width: 3.2rem; height: 3.2rem; font-size: 1.35rem; }
+.opts-index { display: grid; gap: 0.6rem; max-width: 46rem; }
+.opts-index a {
+  display: flex; align-items: center; gap: 1rem; padding: 0.7rem 0.9rem 0.7rem 0.7rem;
+  border: 1px solid var(--color-gold-line); color: var(--color-brown); font-size: 0.98rem; line-height: 1.35;
+  transition: background-color 0.3s ease;
+}
+.opts-index a:hover { background: var(--color-cream-soft); }
+.opts-index strong { font-weight: 600; }
+.opts-count { margin-left: auto; white-space: nowrap; color: var(--color-brown-soft); font-size: 0.86rem; }
+.opts-group { scroll-margin-top: 7rem; }
+.opts-head { background: var(--color-brown); color: var(--color-cream); padding: 2.6rem 0 2.8rem; }
+.opts-head > div { display: grid; grid-template-columns: auto 1fr; column-gap: 1.25rem; align-items: center; }
+.opts-head .opts-code { background: var(--color-cream); color: var(--color-brown); grid-row: 1 / span 2; }
+.opts-head h2 { color: var(--color-cream); text-wrap: balance; }
+.opts-head p { grid-column: 2; margin-top: 0.4rem; font-size: 0.92rem; color: color-mix(in srgb, var(--color-cream) 72%, transparent); }
+.opt { scroll-margin-top: 6rem; }
+.opt-bar {
+  position: sticky; top: var(--header-h, 101px); z-index: 30;
+  background: color-mix(in srgb, var(--color-cream-deep) 92%, transparent);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  box-shadow: 0 1px 0 0 rgba(201, 173, 140, 0.6), 0 -1px 0 0 rgba(201, 173, 140, 0.6);
+}
+.opt-bar-in { display: flex; align-items: center; flex-wrap: wrap; gap: 0.35rem 1rem; padding-top: 0.6rem; padding-bottom: 0.6rem; }
+.opt-what { color: var(--color-brown); font-size: 0.95rem; }
+.opt-what strong { font-weight: 600; }
+.opt-file { margin-left: auto; color: var(--color-brown-soft); font-size: 0.84rem; overflow-wrap: anywhere; min-width: 0; }
+@media (max-width: 639.98px) {
+  .opt-file { margin-left: 0; flex-basis: 100%; font-size: 0.78rem; }
+  .opts-count { display: none; }
+  .opts-head { padding: 2rem 0 2.1rem; }
+}
