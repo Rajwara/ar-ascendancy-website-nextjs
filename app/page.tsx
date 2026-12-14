@@ -90,12 +90,15 @@ export default function Home() {
               </Reveal>
 
               <Reveal delay={480}>
-                <p className="mt-9 text-[1.1rem] font-semibold tracking-[0.01em] text-brown">
-                  Think consciously. Change everything.
-                </p>
-                <p className="script mt-3 text-[2rem] text-burgundy md:text-[2.2rem]" aria-label="Her Ascendancy">
-                  Her Ascendancy
-                </p>
+                {/* the signature sits centred under the claim (client, 12 Dec) */}
+                <div className="hero-sign mt-9">
+                  <p className="text-[1.1rem] font-semibold tracking-[0.01em] text-brown">
+                    Think consciously. Change everything.
+                  </p>
+                  <p className="script mt-3 text-[2rem] text-burgundy md:text-[2.2rem]" aria-label="Her Ascendancy">
+                    Her Ascendancy
+                  </p>
+                </div>
               </Reveal>
 
             </div>
@@ -208,9 +211,11 @@ export default function Home() {
         <section id="speaking" className="scroll-mt-24">
           <div className="mx-auto max-w-[1400px] px-6 py-24 md:px-10 md:py-32 lg:px-14 lg:py-40">
             <div className="grid items-center gap-14 md:grid-cols-12 md:gap-10 lg:gap-16">
-              <Reveal as="figure" variant="image" className="frame drift ratio w-full md:col-span-5 md:max-w-[460px] lg:col-span-5">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={PHOTOS.speaking} alt="Alina Rogall" loading="lazy" />
+              <Reveal variant="image" className="mat is-left w-full md:col-span-5 md:max-w-[460px] lg:col-span-5">
+                <figure className="frame drift ratio w-full">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={PHOTOS.speaking} alt="Alina Rogall" loading="lazy" />
+                </figure>
               </Reveal>
 
               <div className="md:col-span-7 lg:col-span-6 lg:col-start-7">
@@ -277,7 +282,10 @@ export default function Home() {
               {/* faint photograph behind the call to action, as behind the Haltung claim (client 3 Dec) */}
               <div className="haltung-bg on-band" aria-hidden="true">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={PHOTOS.cta} alt="" loading="lazy" />
+                <picture>
+                  <source media="(max-width: 639.98px)" srcSet={PHOTOS.ctaPhone} />
+                  <img src={PHOTOS.cta} alt="" loading="lazy" />
+                </picture>
               </div>
               {/* heading and button sit side by side only where both fit (from 1280px); below that the button goes under the heading */}
               <div className="grid gap-10 px-6 py-16 md:px-14 md:py-24 lg:px-20 lg:py-28 xl:grid-cols-12 xl:gap-8">

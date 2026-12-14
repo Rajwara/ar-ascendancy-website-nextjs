@@ -85,7 +85,7 @@ export default function Newsletter({ lang = "de" }: { lang?: "de" | "en" } = {})
           {t.consentB}
         </span>
       </label>
-      <button type="submit" className="btn btn-champagne mt-8">
+      <button type="submit" className="btn btn-burgundy mt-8">
         Join A.R. ASCENDANCY
         <Arrow />
       </button>

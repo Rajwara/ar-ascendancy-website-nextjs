@@ -26,46 +26,58 @@ export const img = (id: string, w = 1400, ar = "4:5", grade: "warm" | "portrait"
   `/api/img/${id}?w=${w}&ar=${ar}${grade ? `&grade=${grade}` : ""}`;
 
 /**
- * The client's new photographs for the website (sent 9 Dec, placements from her file names).
+ * The client's new photographs for the website (sent 9 Dec, placements from her file names,
+ * then her own selection of 11 Dec from the photo options page and her corrections of 12 Dec:
+ * A1, B1, C5, D1, E1, F2, G1).
+ * One tone setting per photo series so a series looks the same on every page (her wish, 12 Dec):
+ *   cream waistcoat with gold buttons (home-hero, home-story, home-speaking, offer-hero, about-2023, about-2025): darker 0.90, contrast 1.12
+ *   brown pinafore with white collar (offer-quote, offer-story, about-2026): darker 0.95, contrast 1.12
  * They are cropped to their place and stored in /public/media (the older /api/img pictures come from
  * her public website).
  * The crops are made by a small script kept outside the repo; bump V when a file is replaced.
  */
-const V = 3;
+const V = 5;
 const media = (name: string) => `/media/${name}.jpg?v=${V}`;
 
 export const PHOTOS = {
   /** "HeaderHomepage" */
   hero: media("home-hero"),
-  /** "SelbstvorstellungHomepage" */
+  /** "SelbstvorstellungHomepage": she is centred and three gold buttons show (12 Dec; the closer crop of 11 Dec was too tight) */
   story: media("home-story"),
-  /** "speaking1favorite" (she sent five for this place; 2 is her other favourite) */
+  /** "speaking5favorite…" (her choice C5, 12 Dec). "speaking1favorite" (C1), edited the same way, is kept as
+      home-speaking-c1.jpg so she can swap it herself later. */
   speaking: media("home-speaking"),
-  /** faint ground behind the Haltung claim: the golden canvas without people (our pick, she named none) */
-  haltung: media("home-haltung"),
+  /** faint ground behind the Haltung claim: back to the picture from her previous website that stood here
+      (and on the blog) until 10 Dec; her wish of 11 Dec. The golden canvas (home-haltung.jpg) is kept in /public/media. */
+  haltung: img(EXISTING_SITE_IMAGE_IDS[5], 1800, "16:7", "warm"),
   /** faint ground behind the final call to action: "Readyforyournewreality_2Start" (in 1 her face would sit behind the button) */
   cta: media("home-cta"),
+  /** the same photo cut 6:5 for phones, where the card is nearly square (12 Dec: the wide cut showed only her face there) */
+  ctaPhone: media("home-cta-m"),
 };
 
 /** 1:1 offer page */
 export const OFFER_PHOTOS = {
-  /** top of the page, in the arch: "HeaderOffersPage.final.favorite" */
+  /** top of the page, in the arch: "HeaderOffersPage.final.favorite", whole upper body with three gold buttons (12 Dec) */
   intro: media("offer-hero"),
-  /** beside the quote: "ascendancyzitat.final" */
+  /** beside the quote: "ascendancyzitat.final", more contrast (12 Dec) */
   quote: media("offer-quote"),
-  /** golden box above "Beyond the mental work": "beyondthemental1.favorite" */
+  /** golden box above "Beyond the mental work": "beyondthemental2.favorite" (her selection F2, 11 Dec) */
   frame: media("offer-frame"),
   /** behind "Nach unserer Zusammenarbeit": the golden canvas without people (our pick, she named none) */
   ground: media("offer-ground"),
   /** behind the pain points: "SpiegelnsichfolgendeMusterbeidirwieder" */
   pain: media("offer-pain"),
-  /** self-presentation further down: "SelbstvorstellungOffersPage" */
+  /** the same photo cut upright for phones, so the pearl buttons of the sleeve show beside her curls (12 Dec) */
+  painPhone: media("offer-pain-m"),
+  /** self-presentation further down, in the arch since 12 Dec: "SelbstvorstellungOffersPage" */
   story: media("offer-story"),
   /** featured image of the first blog article: "Blogfoto" */
   blog: media("blog-featured"),
 };
 
-/** About page: one picture per stage of the journey (2023, 2025, 2026, Heute), named by her per stage.
+/** About page: one picture per stage of the journey (2023, 2025, 2026, Heute).
     The same four are used between the text on phones, so nothing is loaded twice.
-    Note: her 2023 file is only 740 px wide; a larger original would be sharper on big screens. */
+    Her selection of 11 Dec: 2023 is now "where_" cropped close (at most three golden buttons, darker, more contrast),
+    2025 is darker with more contrast, Heute is IMG_0517 (her other candidate, IMG_0526, is opt-about-heute-2.jpg). */
 export const ABOUT_STAGE_PHOTOS = [media("about-2023"), media("about-2025"), media("about-2026"), media("about-heute")];

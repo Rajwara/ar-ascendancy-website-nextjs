@@ -186,9 +186,12 @@ export default function OffersEn() {
 
         {/* ───────── 2 · Muster — auf leisem Foto-Grund ───────── */}
         <section className="haltung relative overflow-hidden bg-cream-soft">
-          <div className="haltung-bg" aria-hidden="true">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={OFFER_PHOTOS.pain} alt="" loading="lazy" />
+          <div className="haltung-bg phone-top" aria-hidden="true">
+            <picture>
+              <source media="(max-width: 639.98px)" srcSet={OFFER_PHOTOS.painPhone} />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={OFFER_PHOTOS.pain} alt="" loading="lazy" />
+            </picture>
           </div>
           <div className={`${WRAP} relative py-24 md:py-32`}>
             <Reveal className="text-center">
@@ -235,7 +238,7 @@ export default function OffersEn() {
         <section className="bg-cream-soft">
           <div className={`${WRAP} py-24 md:py-32`}>
             <div className="grid items-center gap-14 md:grid-cols-12 md:gap-10 lg:gap-20">
-              {/* no arch here (client feedback 29 Nov): the arch stays the opening gesture at the top of the page */}
+              {/* no arch here (client feedback 29 Nov): the arch is for the photo at the top and, since 12 Dec, the self-introduction */}
               <Reveal variant="image" className="mat is-left mx-auto w-full max-w-[300px] md:col-span-4 md:max-w-none">
                 <figure className="frame drift ratio" style={{ ["--ratio" as string]: "133.333%" }}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -457,11 +460,14 @@ export default function OffersEn() {
                   </a>
                 </div>
               </Stagger>
-              <Reveal variant="image" className="mat mx-auto w-full max-w-[420px] md:col-span-5 md:max-w-none md:pr-6">
-                <figure className="frame drift ratio">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={OFFER_PHOTOS.story} alt="Alina Rogall" loading="lazy" className="h-full w-full object-cover" />
-                </figure>
+              {/* in the round arch like the photo at the top of the page (client, 12 Dec) */}
+              <Reveal variant="image" className="mx-auto w-full max-w-[420px] pr-4 pt-4 md:col-span-5 md:max-w-none md:pr-6">
+                <div className="arch-wrap">
+                  <figure className="frame drift ratio">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={OFFER_PHOTOS.story} alt="Alina Rogall" loading="lazy" className="h-full w-full object-cover" />
+                  </figure>
+                </div>
               </Reveal>
             </div>
           </div>
