@@ -25,6 +25,7 @@ Search-engine indexing is still blocked (`X-Robots-Tag` header in `next.config.t
 
 Import the repository in Vercel — the framework preset (Next.js) is detected automatically. No environment
 variables are required. Build command `npm run build`, output handled by Vercel.
+The production branch is `main`: every push to `main` goes live.
 
 ## Stack
 
